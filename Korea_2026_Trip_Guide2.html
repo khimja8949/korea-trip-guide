@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Korea 2026 Trip Guide - Boss's Travel Companion</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      color: #1a1a1a;
+    }
+
+    /* Header */
+    .header {
+      background: rgba(255, 255, 255, 0.98);
+      padding: 20px;
+      border-bottom: 2px solid #667eea;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .header-content {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .header-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .header-title h1 {
+      font-size: 28px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .header-subtitle {
+      font-size: 13px;
+      color: #999;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 10px 20px;
+      background: rgba(255, 255, 255, 0.8);
+      border: none;
+      border-radius: 8px;
+      font-weight: 500;
+      cursor: pointer;
+      color: #666;
+      transition: all 0.3s;
+      font-size: 14px;
+    }
+
+    .tab-btn.active {
+      background: #fff;
+      color: #667eea;
+      font-weight: 600;
+    }
+
+    .tab-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Filters */
+    .filters {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .filter-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .filter-select,
+    .filter-input {
+      padding: 10px;
+      border: none;
+      border-radius: 6px;
+      background: #fff;
+      font-size: 14px;
+      font-weight: 500;
+      font-family: inherit;
+    }
+
+    .filter-input::placeholder {
+      color: #bbb;
+    }
+
+    /* Results Counter */
+    .results-count {
+      color: #fff;
+      margin-bottom: 16px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    /* Card Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 16px;
+    }
+
+    /* Card */
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+      border: 1px solid #f0f0f0;
+    }
+
+    .card:hover {
+      box-shadow: 0 8px 24px rgba(102, 126, 234, 0.2);
+      transform: translateY(-2px);
+    }
+
+    .card-header {
+      margin-bottom: 12px;
+    }
+
+    .card-tags {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .tag-category {
+      background: #667eea;
+      color: #fff;
+    }
+
+    .tag-area {
+      background: #f0f0f0;
+      color: #666;
+      font-weight: 600;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #1a1a1a;
+      line-height: 1.3;
+      margin: 8px 0;
+    }
+
+    .card-note {
+      font-size: 13px;
+      color: #555;
+      line-height: 1.5;
+      margin-bottom: 12px;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+
+    /* User Notes */
+    .user-notes-box {
+      background: #fff9e6;
+      border: 1px solid #ffe58f;
+      border-radius: 6px;
+      padding: 10px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .user-notes-text {
+      font-size: 12px;
+      color: #d4980d;
+      line-height: 1.4;
+      flex: 1;
+    }
+
+    .delete-note-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #d4980d;
+      font-size: 16px;
+      padding: 0;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .delete-note-btn:hover {
+      color: #c89d05;
+    }
+
+    /* Add Note */
+    .add-note {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .add-note input {
+      flex: 1;
+      padding: 8px 10px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 12px;
+      font-family: inherit;
+    }
+
+    .add-note button {
+      padding: 8px 12px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+      transition: all 0.3s;
+      flex-shrink: 0;
+    }
+
+    .add-note button:hover {
+      transform: scale(1.02);
+    }
+
+    /* Maps Button */
+    .maps-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 14px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.3s;
+      width: 100%;
+      margin-top: 12px;
+    }
+
+    .maps-btn:hover {
+      transform: scale(1.02);
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 40px;
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 12px;
+    }
+
+    .empty-state p {
+      font-size: 16px;
+      color: #999;
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 768px) {
+      .header-title h1 {
+        font-size: 22px;
+      }
+
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .filters {
+        grid-template-columns: 1fr;
+      }
+
+      .tabs {
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <div class="header">
+    <div class="header-content">
+      <div class="header-title">
+        <span style="font-size: 32px;">🗺️</span>
+        <h1>Korea 2026 Trip Guide</h1>
+      </div>
+      <p class="header-subtitle">May 29 - June 3 | Seoul, Suwon & Beyond</p>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="container">
+    <!-- Tabs -->
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="restaurants">🍽️ Restaurants & Cafés</button>
+      <button class="tab-btn" data-tab="attractions">🏯 Attractions & Places</button>
+    </div>
+
+    <!-- Filters -->
+    <div class="filters">
+      <div class="filter-group">
+        <label class="filter-label">🏘️ Area</label>
+        <select id="areaFilter" class="filter-select">
+          <option value="All">All Areas</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label class="filter-label">📂 Type</label>
+        <select id="typeFilter" class="filter-select">
+          <option value="All">All Types</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label class="filter-label">🔍 Search</label>
+        <input 
+          type="text" 
+          id="searchInput" 
+          class="filter-input"
+          placeholder="ชื่อสถานที่, หมายเหตุ..."
+        >
+      </div>
+    </div>
+
+    <!-- Results Counter -->
+    <div class="results-count">📍 Showing <span id="resultCount">0</span> places</div>
+
+    <!-- Cards Grid -->
+    <div id="cardsContainer" class="cards-grid"></div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="empty-state" style="display: none;">
+      <p>❌ ไม่พบสถานที่ที่ตรงกับการค้นหา</p>
+    </div>
+  </div>
+
+  <script>
+    // ATTRACTIONS DATA
+    const attractions = [
+      { id: 'a1', name: 'Seosulla-gil', category: 'Area/Café', area: 'Seosulla-gil', note: 'ย่านที่กำลังมา Vibe ดี มีร้านนั่งชิล เดินเล่นริมกำแพงวัง มีร้านน่ารักๆเพียบ', maps: 'https://maps.google.com/?q=Seosulla-gil%20Seoul' },
+      { id: 'a2', name: 'Hyundai City Outlet Dongdaemun', category: 'Shopping', area: 'Dongdaemun', note: 'ตึกช้อปปิ้งราคาดี มีหลายแบรนด์', maps: 'https://maps.google.com/?q=Hyundai%20City%20Outlet%20Dongdaemun%20Seoul' },
+      { id: 'a3', name: 'Viewmap', category: 'Shopping', area: 'Seongsu', note: 'ร้านแว่นราคาดี แบบเยอะ', maps: 'https://maps.google.com/?q=viewmap%20Seoul' },
+      { id: 'a4', name: 'Yongwangsan Skywalk', category: 'Nature/Park', area: 'Mokdong', note: 'สกายวอร์ก ดูวิวโซลตอนกลางคืนสวยมาก✨\nทางเดินไม้ 224 เมตร\nจุดสูงสุด ~10 เมตร\nเข้าฟรี เปิด 24 ชม.\nเดิน 20 นาที ขึ้นมาถึง\n📍 199-51 Mok-dong Yangcheon-gu Seoul\nรถไฟใต้ดิน Sinmokdong Exit 1 / Yeomchang Exit 3', maps: 'https://maps.google.com/?q=Yongwangsan%20Skywalk%20Seoul' },
+      { id: 'a5', name: 'Seonyudo Park', category: 'Nature/Park', area: 'Yeongdeungpo', note: 'เดินจาก Hongdae 20-30 นาที\nกิจกรรมเยอะ\nปิคนิคริมแม่น้ำได้\nตอนเย็น vibe ดี\nถ่ายรูปสะพานโค้งสวยมาก', maps: 'https://maps.google.com/?q=Seonyudo%20Park%20Seoul' },
+      { id: 'a6', name: 'Hongdae Mart 24 hrs', category: 'Shopping', area: 'Hongdae', note: 'ร้านมินิมาร์ทมีขายของสดทุกอย่าง เปิด 24 ชม.', maps: 'https://maps.google.com/?q=Hongdae%20mart%2024%20hrs%20Seoul' },
+      { id: 'a7', name: 'Mangwon Hangang Park', category: 'Nature/Park', area: 'Mangwon', note: 'สวนสาธารณะติดแม่น้ำฮัน\nมีจักรยานให้เช่าขี่\nราคา 2 ชม. 20,000 won\nวันเสาร์-อาทิตย์ vibe ดีสุดๆ', maps: 'https://maps.google.com/?q=Mangwon%20Hanyang%20Park%20Seoul' },
+      { id: 'a8', name: 'Sinheung Market', category: 'Market', area: 'Haebangchon', note: 'ตลาดเก่าที่ renovate ใหม่ย่าน Haebangchon', maps: 'https://maps.google.com/?q=%ED%95%B4%EB%B0%A9%EC%B4%8C%20%EC%8B%A0%ED%9D%A5%EC%8B%9C%EC%9E%A5%20Seoul' },
+      { id: 'a9', name: 'Hongdae Sub1 Min (Accommodation)', category: 'Accommodation', area: 'Hongdae', note: 'ที่อยู่: 156 Yanghwa-ro, Mapo-gu, Seoul\nตัวตั้ง: หน้า Hongdae Exit 9 (อาคาร LG Palace)\nตึกเดียวกับ KFC\nB2 เชื่อมกับสถานีรถไฟใต้ดิน\n\nเช็คอิน: ตั้งแต่ 15:00 เป็น Self Check-in\nเช็คเอาต์: ก่อน 11:00 น.\nประตูหน้าปิด: 23:00-06:00 (ใช้ประตูหลัง)', maps: 'https://maps.google.com/?q=156%20Yanghwa-ro%20Hongdae%20Seoul' },
+    ];
+
+    // RESTAURANTS DATA
+    const restaurants = [
+      { id: 'r1', name: 'Artist Bakery', category: 'Café', area: 'Anguk', note: 'ร้าน bakery เจ้าดัง', maps: 'https://www.google.com/maps?q=Artist+Bakery+Seoul' },
+      { id: 'r2', name: 'e-chae cafe', category: 'Café', area: 'Anguk', note: 'คาเฟ่เอาบ้านสไตล์ดั้งเดิมมาทำ matcha latte กินได้', maps: 'https://maps.google.com/?q=E-chae+Cafe' },
+      { id: 'r3', name: 'Chupungnyeong Kalsamgyeopsal', category: 'Restaurant', area: 'Apgujeong', note: 'หมูสามชั้นบากลาย ดาราและซุปตาร์ทานเยอะ\nไปวันธรรมดาซัก 5-6โมงก็วอล์คได้เล\nถ้าเลิกงานวันสุดสัปดาห์คงยาว', maps: 'https://maps.google.com/?q=Chupungnyeong+Kalsamgyeopsal' },
+      { id: 'r4', name: 'Osulloc Tea House', category: 'Café', area: 'Bukchon Hanok Village', note: 'ร้านมัจฉะชื่อดังจากเกาะเซจู\nเดินจากสถานี Anguk ทางออก 2 ประมาณ 10 นาที', maps: 'https://maps.google.com/?q=Osulloc%20Tea%20House%20Seoul' },
+      { id: 'r5', name: 'Standard Bread', category: 'Café', area: 'Dosan', note: 'ย่านช้อปปิ้งคนไม่แน่นเท่า Seongsu\nอยู่ถัดจาก Gangnam > Apgujeong > Dosan', maps: 'https://maps.google.com/?q=standard%20bread%20Seoul' },
+      { id: 'r6', name: 'Dalmaji Gwangjang BBQ', category: 'Restaurant', area: 'Euljiro', note: 'ร้านไก่ย่างชื่อดัง และไส้กรอกอร่อย ต้องกิน', maps: 'https://maps.google.com/?q=Dalmaji+Gwangjang+Euljiro' },
+      { id: 'r7', name: 'Eulji Baektan Ppyeogu-i', category: 'Restaurant', area: 'Euljiro', note: 'ร้านเล้งเกาหลีแบบแห้ง น่ากินมาก\nEujiro 3ga station exit 11\nออกมาเดินตรงมาอยู่ซ้ายมือ\nควรจองจากแอปจองโต๊ะมาก่อน', maps: 'https://maps.google.com/?q=Eulji+Baektan+Ppyeogu-i' },
+      { id: 'r8', name: 'Sancheong Charcoal Garden', category: 'Restaurant', area: 'Euljiro', note: 'หมูย่างถ่านสไตล์จีรีซันชื่อดัง\nปิ้งเกาหลี มีหมูกับเนื้อ', maps: 'https://maps.google.com/?q=Sancheong+Charcoal+Garden+Euljiro' },
+      { id: 'r9', name: '1in1jan (Irin Iljan)', category: 'Café', area: 'Eunpyeong', note: 'คาเฟ่ใกล้หมู่บ้านโบราณ Eunpyeong Hanok Village\nปิดวันจันทร์', maps: 'https://www.google.com/maps?q=1in1jan+Seoul' },
+      { id: 'r10', name: 'Dosan Butchers', category: 'Restaurant', area: 'Gangnam', note: 'ร้านหมูย่างอร่อยมีคนย่างให้\nเครื่องเคียงตักเองไม่อั้น', maps: 'https://maps.google.com/?q=Dosan%20Butchers%20Seoul' },
+      { id: 'r11', name: 'Pro soy crab', category: 'Restaurant', area: 'Gangnam', note: 'ร้านปูดอง คน local แนะนำ\nเค้าว่าอร่อยกว่า odarijib', maps: 'https://maps.google.com/?q=Pro%20soy%20crab%20Seoul' },
+      { id: 'r12', name: 'Wonjo Masan Halmae Agujjim', category: 'Restaurant', area: 'Gangnam', note: 'ร้านปูดอง อาหารทะเลดองชื่อดัง', maps: 'https://maps.google.com/?q=%EC%9B%90%EC%A1%B0%EB%A7%88%EC%82%B0%ED%95%A0%EB%A7%A4%EC%95%84%EA%B5%AC%EC%B0%9C%20Seoul' },
+      { id: 'r13', name: 'A Glass of', category: 'Café', area: 'Haebangchon', note: 'ร้านคาเฟ่มีไวน์\nไอศครีมวนิลาราดน้ำมันมะกอกอน่อย', maps: 'https://www.google.com/maps?q=A+Glass+of+Seoul' },
+      { id: 'r14', name: 'Bless Brunch Bar', category: 'Restaurant', area: 'Haebangchon', note: 'ร้าน Brunch น่ากิน', maps: 'https://www.google.com/maps?q=%EB%B8%94%EB%A0%88%EC%8A%A4+%EB%B8%8C%EB%9F%B0%EC%B9%98%EB%B0%94+Seoul' },
+      { id: 'r15', name: 'Cliff Cafe', category: 'Café', area: 'Haebangchon', note: 'คาเฟ่ชมวิว Namsan Tower จากมุมสูง\nVibe ดี ควรมาบ่ายๆเย็นๆแสงสวย', maps: 'https://maps.google.com/?q=Cliff%20Cafe%20Seoul' },
+      { id: 'r16', name: 'Vinly Hanriver', category: 'Café', area: 'Hangang Park', note: 'ร้านคาเฟ่นั่งชิมวิวแม่น้ำฮัน\nพร้อม ฟังไวนิลแผ่นเสียง\n(Ttukseom Jayang station exit 2)', maps: 'https://maps.google.com/?q=Vinly%20Hanriver%20Seoul' },
+      { id: 'r17', name: '123 gelato', category: 'Café', area: 'Hannam', note: 'ร้านเจลาโต้อร่อยมาก', maps: 'https://maps.google.com/?q=123%20gelato%20Seoul' },
+      { id: 'r18', name: 'Milestone coffee Hannam', category: 'Café', area: 'Hannam', note: 'คาเฟ่มัทฉะดี กาแฟอร่อย ทิรามิสุเริ่ด', maps: 'https://maps.google.com/?q=Milestone%20Coffee%20Hannam' },
+      { id: 'r19', name: 'Oreno Ramen', category: 'Restaurant', area: 'Hapjeon', note: 'ราเมนมิชลิน 6 ปีซ้อน\nราคาดี ไม่แพง แถมรีฟิลได้ทุกอย่าง ขอกิมจิได้\nเปิด 11:00-22:00', maps: 'https://maps.google.com/?q=Oreno%20Ramen%20Seoul' },
+      { id: 'r20', name: 'Chosun Brazier Grill', category: 'Restaurant', area: 'Hongdae', note: 'ร้านเนื้อย่าง ฮันอู (ไม่ส่งออก) อร่อยมากกก', maps: 'https://maps.google.com/?q=Chosun%20Brazier%20Grill%20Seoul' },
+      { id: 'r21', name: 'Dwaejimyeong-ga Korean BBQ', category: 'Restaurant', area: 'Hongdae', note: 'ร้านหมูย่างเด็ด hongik exit 3\nสั่งซุปเต้าเจี้ยวพร้อมข้าวมากิน อร่อยมาก', maps: 'https://maps.google.com/?q=%EB%8F%BC%EC%A7%80%EB%AA%85%EA%B0%80%20%ED%99%8D%EB%8C%80%20Seoul' },
+      { id: 'r22', name: 'Hongik Gejang', category: 'Restaurant', area: 'Hongdae', note: 'ร้านปูดองดัง ย่านฮงแด', maps: 'https://maps.google.com/?q=Hongik+Gejang' },
+      { id: 'r23', name: 'Premium Jangin Dakgalbi', category: 'Restaurant', area: 'Hongdae', note: 'ร้านไก่ผัดซอสชีสยืดร้านดัง คนเยอะ', maps: 'https://maps.google.com/?q=Premium%20Jangin%20Dakgalbi%20Seoul' },
+      { id: 'r24', name: 'Pungcheon Jangeo (eel)', category: 'Restaurant', area: 'Hongdae', note: 'ร้านปลาไหลย่างเจ้าดัง\nเปิด 11:30-3:30 PM, 4:30-10:20 PM', maps: 'https://maps.google.com/?q=%ED%92%8D%EC%B2%9C%EC%9E%A5%EC%96%B4%20%EC%97%B0%EB%82%A8%EC%A0%90%20Seoul' },
+      { id: 'r25', name: 'Shinleedoga', category: 'Café', area: 'Hongdae', note: 'คาเฟ่แนวเกาหลีโบราณ มีขนมรูปหมี\nเดิน 9 นาทีจากโรงแรม ใกล้มีร้าน Gentle Monster', maps: 'https://maps.app.goo.gl/SLTD7bhj6ETD9FwY7' },
+      { id: 'r26', name: 'Mibbedong', category: 'Restaurant', area: 'Hongdae / Yeonnam', note: 'มี Salmon soba ท๊อปด้วย กุ้ง tempura\nและอาหารอื่นๆอร่อย\nเปิด 11 AM–10 PM', maps: 'https://maps.google.com/?q=Mibbedong+Seoul' },
+      { id: 'r27', name: 'Yeonhadong', category: 'Restaurant', area: 'Hongdae / Yeonnam', note: 'ร้านรีวิวดีมาก มีคิมบับ\nและ Salmon Soba Dip อร่อยมาก\nน่ากินมาก', maps: 'https://maps.google.com/?q=Yeonhadong+Seoul' },
+      { id: 'r28', name: 'Metcha', category: 'Café', area: 'Myeongdong', note: 'คาเฟ่มัทฉะจากเกาะเชจู', maps: 'https://maps.google.com/?q=Metcha%20Seoul' },
+      { id: 'r29', name: 'Cheongsan Gaok', category: 'Café', area: 'Seongsu', note: 'คาเฟ่คนเกาหลีแนะนำ rooftop cafe สวยๆ pastry อร่อย', maps: 'https://maps.google.com/?q=Cheongsan%20Gaok%20Seoul' },
+      { id: 'r30', name: 'Rafre Fruit', category: 'Café', area: 'Seongsu', note: 'คาเฟ่เค้กสตอเบอรี่ที่ฮิตสุด\nต้องจองทิ้งไว้ก่อน (บ่าย 13:00)\nร้านเปิดบ่าย 14:00 (บังคับ ต้องขนม+น้ำ)', maps: 'https://maps.google.com/?q=%EB%9D%BC%ED%94%84%EB%A0%88%ED%94%8C%EB%A3%A8%ED%8A%B8%20Seoul' },
+      { id: 'r31', name: 'Hanjungsan', category: 'Café', area: 'Seongsu', note: 'ร้านขายไดฟูกุสไตล์เกาหลี หลายไส้ อยู่หัวมุม', maps: 'https://maps.google.com/?q=Hanjungsan%20Seoul' },
+      { id: 'r32', name: 'London Bagel Museum', category: 'Café', area: 'Suwon', note: 'ร้าน bagel ชื่อดังใน starfield suwon\nควรไปช่วง 9.00-10.00 ตั้งแต่ห้างเปิด', maps: 'https://maps.google.com/?q=London%20Bagel%20Museum%20Seoul' },
+      { id: 'r33', name: 'Paletcent Cafe', category: 'Café', area: 'Suwon', note: 'คาเฟ่วิวป้อมฮวาซ๊อง มีเกาะและโซน vibe ดี\nเปิด 12:00-21:00', maps: 'https://maps.google.com/?q=Paletscent%20Seoul' },
+      { id: 'r34', name: 'Dohwa', category: 'Café', area: 'Suwon', note: 'คาเฟ่ฟีลอบอุ่น บรรยากาศเห็นวิวเมืองโล่งๆ กว้างๆ', maps: 'https://maps.google.com/?q=Dohwa%20Seoul' },
+      { id: 'r35', name: "Brady's Coffee Bar", category: 'Café', area: 'Yeonnam', note: 'กาแฟดี เงียบ นั่งสบาย', maps: 'https://maps.google.com/?q=Brady%27s%20Coffee%20Bar%20Seoul' },
+      { id: 'r36', name: 'Coffee Nap Roasters', category: 'Café', area: 'Yeonnam', note: 'Seoul culture จริง vibe ชิล', maps: 'https://maps.google.com/?q=Coffee%20Nap%20Roasters%20Yeonnam' },
+      { id: 'r37', name: 'Yeonnamdong Cherry Blossom House', category: 'Café', area: 'Yeonnam', note: 'Vibe ชิล ร้านคาเฟ่อื่นๆที่อยากลองเข้าได้เลย\nเปิด 11 AM–10 PM', maps: 'https://maps.google.com/?q=Yeonnamdong%20Cherry%20Blossom%20House' },
+      { id: 'r38', name: 'Sarr Yeonnam', category: 'Café', area: 'Yeonnam', note: 'ร้าน Souffle นุ่มฟู คาเฟ่โทนขาว', maps: 'https://maps.google.com/?q=Sarr%20Yeonnam%20Seoul' },
+      { id: 'r39', name: 'Cafe Jam Jam', category: 'Café', area: 'Yeonnam', note: 'มี pancake/avocado & Salmon Sandwich', maps: 'https://maps.google.com/?q=Cafe%20Jam%20Jam%20Seoul' },
+      { id: 'r40', name: 'Gentle Monster', category: 'Shopping', area: 'Yeonnam', note: 'ร้านแฟชั่น เดิน 9 นาทีจากโรงแรม', maps: 'https://maps.google.com/?q=Gentle%20Monster%20Yeonnam' },
+      { id: 'r41', name: 'Bongeunsa Temple', category: 'Attraction', area: 'Gangnam', note: 'ไป 9.30 เพราะไหว้พระได้เงียบกว่าช่วงบ่าย\n(เริ่มต้นวันที่ดี)', maps: 'https://maps.google.com/?q=Bongeunsa%20Temple' },
+      { id: 'r42', name: 'Gabojeong Galbi', category: 'Restaurant', area: 'Suwon', note: 'ร้านซี่โครงเนื้อย่าง ตัวท๊อปของ Suwon\nเปิด 12:00 มื้อเที่ยง', maps: 'https://maps.google.com/?q=Gabojeong%20Galbi%20Suwon' },
+      { id: 'r43', name: 'Bonsuwon Galbi', category: 'Restaurant', area: 'Suwon', note: 'ร้านซี่โครงเนื้อย่างตัวท๊อปของ Suwon ตัวเลือกอื่น', maps: 'https://maps.google.com/?q=Bonsuwon%20Galbi%20Suwon' },
+      { id: 'r44', name: 'Hwaseong Fortress', category: 'Attraction', area: 'Suwon', note: 'กำแพงเมือง\nนั่งรถบัสฝั่งตรงข้าม Starfield มาลงที่ Janganmun Gate\nหรือนั่ง Taxi', maps: 'https://maps.google.com/?q=Hwaseong%20Fortress%20Suwon' },
+      { id: 'r45', name: 'Starfield Library Suwon', category: 'Attraction', area: 'Suwon', note: 'ควรไปตั้งแต่ห้างเปิด คนจะได้ไม่เยอะ\nใกล้กับ London Bagel', maps: 'https://maps.google.com/?q=Starfield%20Library%20Suwon' },
+      { id: 'r46', name: 'HEOL Cafe', category: 'Café', area: 'Suwon', note: 'คาเฟ่ Rooftop วิวดี', maps: 'https://maps.google.com/?q=HEOL%20Cafe%20Suwon' },
+      { id: 'r47', name: 'Seoul Forest', category: 'Attraction', area: 'Seongsu', note: 'อาจเดินเล่นก่อนไป Hannam', maps: 'https://maps.google.com/?q=Seoul%20Forest%20Seoul' },
+      { id: 'r48', name: 'Saeseoul Rooftop', category: 'Bar', area: 'Seosulla-gil', note: 'ร้าน Rooftop ดู City Night Light ได้\ncocktail/bar atmosphere ดีมาก', maps: 'https://maps.google.com/?q=Saeseoul%20Rooftop%20Seoul' },
+      { id: 'r49', name: 'Seoul Gypsy', category: 'Bar', area: 'Seosulla-gil', note: 'ร้านคราฟเบียร์บาร์', maps: 'https://maps.google.com/?q=Seoul%20Gypsy%20Seoul' },
+      { id: 'r50', name: 'The Queens Guard', category: 'Bar', area: 'Seosulla-gil', note: 'ร้านเบียร์ฮิตที่มีที่นั่งหน้าร้าน', maps: 'https://maps.google.com/?q=The%20Queens%20Guard%20Seoul' },
+      { id: 'r51', name: 'Cheonggyecheon', category: 'Attraction', area: 'Jongno', note: 'เดินเล่นช่วง Jonggak → Euljiro → Dongdaemun\nสวยสุดตอนกลางคืน', maps: 'https://maps.google.com/?q=Cheonggyecheon%20Seoul' },
+      { id: 'r52', name: 'Lotte Mart Zettaplex Seoul Station', category: 'Shopping', area: 'Seoul Station', note: 'ของฝากครบ / tax refund friendly / กลับ Hongdae ง่าย', maps: 'https://maps.google.com/?q=Lotte%20Mart%20Zettaplex%20Seoul' },
+      { id: 'r53', name: 'Mangwon Market', category: 'Attraction', area: 'Mangwon', note: 'local มาก คนเกาหลีจริงเยอะ vibe neighborhood น่ารัก\nของกินเล่นดี', maps: 'https://maps.google.com/?q=Mangwon%20Market%20Seoul' },
+      { id: 'r54', name: 'Cafe Pokpo', category: 'Café', area: 'Seodaemun-gil', note: 'ชมวิวน้ำตก\nไม่ไกลจาก Yeonnam-Dong\nนั่ง Taxi 20-30 นาที', maps: 'https://maps.google.com/?q=Cafe%20pokpo%20Seoul' },
+    ];
+
+    // STATE & VARIABLES
+    let userNotes = JSON.parse(localStorage.getItem('koreaTrip_notes') || '{}');
+    let currentTab = 'restaurants';
+    let filters = {
+      area: 'All',
+      type: 'All',
+      search: ''
+    };
+
+    // INIT
+    function init() {
+      populateFilters();
+      setupEventListeners();
+      render();
+    }
+
+    function populateFilters() {
+      const dataSource = currentTab === 'attractions' ? attractions : restaurants;
+      const areas = new Set(['All', ...dataSource.map(r => r.area)]);
+      const types = new Set(['All', ...dataSource.map(r => r.category)]);
+
+      const areaSelect = document.getElementById('areaFilter');
+      const typeSelect = document.getElementById('typeFilter');
+      
+      areaSelect.innerHTML = '<option value="All">All Areas</option>';
+      typeSelect.innerHTML = '<option value="All">All Types</option>';
+
+      Array.from(areas).sort().forEach(area => {
+        if (area === 'All') return;
+        const opt = document.createElement('option');
+        opt.value = area;
+        opt.textContent = area;
+        areaSelect.appendChild(opt);
+      });
+
+      Array.from(types).sort().forEach(type => {
+        if (type === 'All') return;
+        const opt = document.createElement('option');
+        opt.value = type;
+        opt.textContent = type;
+        typeSelect.appendChild(opt);
+      });
+    }
+
+    function setupEventListeners() {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+          e.target.classList.add('active');
+          currentTab = e.target.dataset.tab;
+          filters = { area: 'All', type: 'All', search: '' };
+          document.getElementById('searchInput').value = '';
+          document.getElementById('areaFilter').value = 'All';
+          document.getElementById('typeFilter').value = 'All';
+          populateFilters();
+          render();
+        });
+      });
+
+      document.getElementById('areaFilter').addEventListener('change', (e) => {
+        filters.area = e.target.value;
+        render();
+      });
+
+      document.getElementById('typeFilter').addEventListener('change', (e) => {
+        filters.type = e.target.value;
+        render();
+      });
+
+      document.getElementById('searchInput').addEventListener('input', (e) => {
+        filters.search = e.target.value.toLowerCase();
+        render();
+      });
+    }
+
+    function filterItems() {
+      const dataSource = currentTab === 'attractions' ? attractions : restaurants;
+      
+      return dataSource.filter(item => {
+        if (filters.area !== 'All' && item.area !== filters.area) return false;
+        if (filters.type !== 'All' && item.category !== filters.type) return false;
+        if (filters.search && 
+            !item.name.toLowerCase().includes(filters.search) && 
+            !item.note.toLowerCase().includes(filters.search)) {
+          return false;
+        }
+        return true;
+      });
+    }
+
+    function render() {
+      const filtered = filterItems();
+      const container = document.getElementById('cardsContainer');
+      const resultCount = document.getElementById('resultCount');
+      const emptyState = document.getElementById('emptyState');
+
+      resultCount.textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        container.innerHTML = '';
+        emptyState.style.display = 'block';
+        return;
+      }
+
+      emptyState.style.display = 'none';
+      container.innerHTML = filtered.map(item => createCard(item)).join('');
+
+      container.querySelectorAll('.add-note button').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const input = e.target.previousElementSibling;
+          if (input.value) {
+            const id = btn.closest('.card').dataset.id;
+            saveNote(id, input.value);
+            input.value = '';
+            render();
+          }
+        });
+      });
+
+      container.querySelectorAll('.add-note input').forEach(input => {
+        input.addEventListener('keypress', (e) => {
+          if (e.key === 'Enter' && input.value) {
+            const id = input.closest('.card').dataset.id;
+            saveNote(id, input.value);
+            input.value = '';
+            render();
+          }
+        });
+      });
+
+      container.querySelectorAll('.delete-note-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const id = btn.closest('.card').dataset.id;
+          deleteNote(id);
+          render();
+        });
+      });
+    }
+
+    function createCard(item) {
+      const note = userNotes[item.id];
+      return `
+        <div class="card" data-id="${item.id}">
+          <div class="card-header">
+            <div class="card-tags">
+              <span class="tag tag-category">${item.category}</span>
+              <span class="tag tag-area">${item.area}</span>
+            </div>
+            <h3 class="card-title">${item.name}</h3>
+          </div>
+
+          <p class="card-note">${item.note}</p>
+
+          ${note ? `
+            <div class="user-notes-box">
+              <p class="user-notes-text">💡 ${note}</p>
+              <button class="delete-note-btn">✕</button>
+            </div>
+          ` : ''}
+
+          <div class="add-note">
+            <input type="text" placeholder="เพิ่มหมายเหตุ (เวลาไป, รสชาติ, ราคา...)">
+            <button>➕</button>
+          </div>
+
+          <a href="${item.maps}" target="_blank" class="maps-btn">
+            🧭 Open in Google Maps
+          </a>
+        </div>
+      `;
+    }
+
+    function saveNote(id, note) {
+      userNotes[id] = note;
+      localStorage.setItem('koreaTrip_notes', JSON.stringify(userNotes));
+    }
+
+    function deleteNote(id) {
+      delete userNotes[id];
+      localStorage.setItem('koreaTrip_notes', JSON.stringify(userNotes));
+    }
+
+    // START
+    init();
+  </script>
+</body>
+</html>
